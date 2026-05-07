@@ -1,0 +1,219 @@
+<ion-content *ngIf="book" [fullscreen]="true" class="page-content">
+  <div class="page-shell detail-page">
+    <section
+      class="hero-card"
+      [class.pink]="book.accent === 'pink'"
+      [class.green]="book.accent === 'green'"
+      [class.blue]="book.accent === 'blue'"
+      [class.orange]="book.accent === 'orange'"
+    >
+      <button class="back-button" type="button" [routerLink]="['/tabs/tab2']">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        Voltar
+      </button>
+
+      <div class="cover-block">
+        <button
+          class="cover-art-wrap"
+          type="button"
+          (click)="changeCover()"
+          aria-label="Alterar capa do livro"
+        >
+          <img
+            class="cover-art"
+            [src]="book.coverImage"
+            [alt]="'Capa de ' + book.title"
+          />
+          <span class="cover-edit-badge">
+            <ion-icon name="camera-outline"></ion-icon>
+          </span>
+        </button>
+        <div class="book-header">
+          <span class="eyebrow">Detalhe do livro</span>
+          <h1>{{ book.title }}</h1>
+          <p>{{ book.author }}</p>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <article class="meta-pill">
+          <strong>{{ book.rating }}</strong>
+          <span>Rating</span>
+        </article>
+        <article class="meta-pill">
+          <strong>{{ book.pages }}</strong>
+          <span>Páginas</span>
+        </article>
+        <article class="meta-pill">
+          <strong>{{ book.year }}</strong>
+          <span>Ano</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <h2>Ações rápidas</h2>
+        <span>Personalização</span>
+      </div>
+
+      <div class="action-grid">
+        <div class="reading-card">
+          <div class="reading-copy">
+            <strong>Páginas lidas</strong>
+            <span>{{ pagesRead }}/{{ book.pages }}</span>
+          </div>
+
+          <div class="reading-controls">
+            <button
+              class="page-stepper"
+              type="button"
+              (click)="changePagesRead(-10)"
+            >
+              <ion-icon name="remove-outline"></ion-icon>
+            </button>
+
+            <label class="pages-input-shell">
+              <input
+                class="pages-input"
+                type="number"
+                min="0"
+                [max]="book.pages"
+                [value]="pagesRead"
+                (input)="onPagesReadInput($event)"
+                aria-label="Número de páginas lidas"
+              />
+            </label>
+
+            <button
+              class="page-stepper"
+              type="button"
+              (click)="changePagesRead(10)"
+            >
+              <ion-icon name="add-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <button
+          class="action-button"
+          [class.active]="isFavorite"
+          type="button"
+          (click)="toggleFavorite()"
+        >
+          <ion-icon [name]="isFavorite ? 'heart' : 'heart-outline'"></ion-icon>
+          {{ isFavorite ? 'Remover dos favoritos' : 'Marcar como favorito' }}
+        </button>
+
+        <div class="review-card">
+          <div class="review-copy">
+            <strong>A tua review</strong>
+            <span>{{ userRating }}/5 estrelas</span>
+          </div>
+
+          <div class="review-controls">
+            <button
+              class="review-reset"
+              [class.active]="userRating === 0"
+              type="button"
+              (click)="setUserRating(0)"
+            >
+              0
+            </button>
+
+            <button
+              *ngFor="let star of reviewStars"
+              class="star-button"
+              [class.active]="userRating >= star"
+              type="button"
+              (click)="setUserRating(star)"
+              [attr.aria-label]="'Dar ' + star + ' estrelas ao livro'"
+            >
+              <ion-icon
+                [name]="userRating >= star ? 'star' : 'star-outline'"
+              ></ion-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <h2>Sinopse</h2>
+        <span>{{ book.genre }}</span>
+      </div>
+      <p>{{ book.synopsis }}</p>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <h2>Progresso</h2>
+        <span>{{ book.status }}</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-value" [style.width.%]="book.progress"></div>
+      </div>
+      <p class="progress-copy">
+        {{ book.progress }}% concluído · {{ pagesRead }} de {{ book.pages }}
+        páginas
+      </p>
+    </section>
+
+    <section *ngIf="showQuote" class="content-card quote-card">
+      <div class="section-heading">
+        <h2>Citações do livro</h2>
+        <span>{{ quotes.length }} itens</span>
+      </div>
+
+      <div class="quote-composer">
+        <div class="composer-header">
+          <ion-icon name="create-outline"></ion-icon>
+          <span>Nova citação</span>
+        </div>
+        <label class="quote-input-shell">
+          <textarea
+            class="quote-input"
+            rows="3"
+            [value]="newQuoteText"
+            (input)="onNewQuoteInput($event)"
+            placeholder="Escreve uma citação memorável..."
+            aria-label="Adicionar nova citação"
+          ></textarea>
+        </label>
+        <button class="action-button active" type="button" (click)="addQuote()">
+          <ion-icon name="add-circle-outline"></ion-icon>
+          Guardar citação
+        </button>
+      </div>
+
+      <article *ngFor="let quote of quotes" class="quote-item">
+        <div class="qi-badge">
+          <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+        </div>
+        <p class="qi-text">{{ quote.text }}</p>
+        <div class="qi-actions">
+          <button
+            class="quote-favorite"
+            [class.active]="quote.favorite"
+            type="button"
+            (click)="toggleQuoteFavorite(quote.id)"
+            [attr.aria-label]="quote.favorite ? 'Remover citação dos favoritos' : 'Adicionar citação aos favoritos'"
+          >
+            <ion-icon
+              [name]="quote.favorite ? 'heart' : 'heart-outline'"
+            ></ion-icon>
+          </button>
+          <button
+            class="quote-remove"
+            type="button"
+            (click)="removeQuote(quote.id)"
+            aria-label="Remover citação"
+          >
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+      </article>
+    </section>
+  </div>
+</ion-content>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+  <rect width="240" height="320" rx="28" fill="#3c1b6e"/>
+  <rect x="22" y="22" width="196" height="276" rx="20" fill="#6b32b8"/>
+  <path d="M44 224l38-76 26 34 30-76 28 54 30-32 0 96z" fill="#f6e6a7" opacity=".95"/>
+  <circle cx="168" cy="90" r="20" fill="#fff3c2"/>
+  <text x="120" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#ffffff">O SENHOR</text>
+  <text x="120" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#ffffff">DOS ANÉIS</text>
+  <text x="120" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#eadfff">Tolkien</text>
+</svg>

@@ -1,0 +1,59 @@
+<ion-content [fullscreen]="true" class="page-content">
+  <div class="page-shell stats-page">
+    <section class="title-block">
+      <span class="eyebrow">Estatísticas</span>
+      <h1>Resumo de leitura</h1>
+    </section>
+
+    <section class="summary-grid">
+      <article
+        *ngFor="let item of summary"
+        class="summary-card"
+        [style.--accent]="item.accent === 'green' ? '#1ec97a' : item.accent === 'orange' ? '#ff8a1e' : item.accent === 'blue' ? '#3479f6' : '#8d2fff'"
+      >
+        <strong>{{ item.value }}</strong>
+        <span>{{ item.label }}</span>
+      </article>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <h2>Livros por género</h2>
+        <span>2026</span>
+      </div>
+
+      <article *ngFor="let genre of genres" class="genre-row">
+        <div class="genre-header">
+          <strong>{{ genre.label }}</strong>
+          <span>{{ genre.value }}%</span>
+        </div>
+        <div class="progress-track">
+          <div
+            class="progress-value"
+            [style.width.%]="genre.value"
+            [style.background]="genre.color"
+          ></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="content-card graph-card">
+      <div class="section-heading">
+        <h2>Progresso de leitura 2026</h2>
+        <span>Últimos 6 meses</span>
+      </div>
+
+      <div class="bars">
+        <div *ngFor="let month of months; let index = index" class="bar-column">
+          <div class="bar-fill" [style.height.%]="month"></div>
+          <span>{{ ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'][index] }}</span>
+        </div>
+      </div>
+
+      <div class="goal-banner">
+        <strong>Meta anual 2026</strong>
+        <span>36 de 48 livros</span>
+      </div>
+    </section>
+  </div>
+</ion-content>

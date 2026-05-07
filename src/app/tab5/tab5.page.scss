@@ -1,0 +1,159 @@
+.page-content {
+  --background: linear-gradient(180deg, #f7f3ff 0%, #eef2fb 100%);
+}
+
+.page-shell {
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 18px 110px;
+}
+
+.eyebrow {
+  display: block;
+  color: #8e86a9;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.title-block h1 {
+  margin: 8px 0 0;
+  color: #1f2640;
+  font-size: 30px;
+  line-height: 1.08;
+}
+
+.content-card,
+.promo-card {
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 28px;
+  padding: 18px;
+  box-shadow: 0 16px 44px rgba(59, 48, 92, 0.08);
+}
+
+.section-heading,
+.toggle-row,
+.choice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-heading {
+  margin-bottom: 14px;
+}
+
+.section-heading h2,
+.toggle-row strong,
+.quote-card strong,
+.promo-card strong {
+  color: #1f2640;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.section-heading span,
+.toggle-row span,
+.promo-card span {
+  color: #8589a0;
+}
+
+.theme-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.theme-dot {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.04);
+}
+
+.theme-dot.active {
+  box-shadow:
+    0 0 0 4px var(--app-accent-ring, rgba(141, 47, 255, 0.18)),
+    0 0 0 8px #fff;
+}
+
+.toggle-row {
+  padding: 14px;
+  border-radius: 20px;
+  background: #f8f6fd;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.option-card,
+.choice-chip {
+  border: 0;
+  border-radius: 16px;
+  padding: 12px;
+  font-weight: 700;
+}
+
+.option-card {
+  background: #f2eef9;
+  color: #746f86;
+}
+
+.option-card.active,
+.choice-chip.active {
+  background: var(--app-accent, #8d2fff);
+  color: #fff;
+}
+
+.quote-card {
+  margin-top: 16px;
+  border-radius: 22px;
+  padding: 16px;
+  background: #f8f6fd;
+}
+
+.choice-row {
+  margin-top: 12px;
+}
+
+.choice-chip {
+  flex: 1;
+  background: #ebe5f7;
+  color: #756f89;
+}
+
+.promo-card {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  min-height: 170px;
+  background: linear-gradient(
+    180deg,
+    var(--app-accent-hero, #9d3bff),
+    var(--app-accent-gradient-end, #7a27ff)
+  );
+  color: #fff;
+  text-align: center;
+}
+
+.promo-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 26px;
+}
+
+.promo-card strong,
+.promo-card span {
+  color: inherit;
+}

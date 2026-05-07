@@ -1,0 +1,245 @@
+.page-content {
+  --background: linear-gradient(180deg, #f6f3fe 0%, #eef2fb 100%);
+}
+
+.page-shell {
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 18px 110px;
+}
+
+.header-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  display: block;
+  color: #8e86a9;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.header-band h1 {
+  margin: 8px 0 0;
+  color: #1f2640;
+  font-size: 30px;
+  line-height: 1.05;
+}
+
+.icon-button {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    var(--app-accent-gradient-start, #a94fff),
+    var(--app-accent-gradient-end, #7c27ff)
+  );
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(124, 39, 255, 0.28);
+}
+
+.search-card,
+.content-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 28px;
+  padding: 18px;
+  box-shadow: 0 16px 44px rgba(59, 48, 92, 0.08);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    var(--app-accent-gradient-start, #b14fff),
+    var(--app-accent-gradient-end, #812bff)
+  );
+  color: #fff;
+}
+
+.search-box input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+}
+
+.search-box input:focus {
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-top: 14px;
+}
+
+.genre-label {
+  display: block;
+  padding-top: 14px;
+  color: #8e86a9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.filter-chip {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #f1eefb;
+  color: #7f7899;
+  font-weight: 700;
+}
+
+.filter-chip.active {
+  background: var(--app-accent, #8c2bff);
+  color: #fff;
+}
+
+.content-card {
+  margin-top: 16px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #1f2640;
+}
+
+.section-heading span,
+.book-body span {
+  color: #8589a0;
+}
+
+.book-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+}
+
+.book-card + .book-card {
+  border-top: 1px solid #efedf7;
+}
+
+.book-cover {
+  width: 48px;
+  height: 66px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 10px 18px rgba(31, 38, 64, 0.12);
+}
+
+.book-body {
+  flex: 1;
+}
+
+.book-body strong {
+  display: block;
+  color: #1f2640;
+}
+
+.book-extra {
+  display: block;
+  margin-top: 4px;
+  color: #8f92a6;
+}
+
+.progress-track {
+  margin-top: 10px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ebe8f5;
+  overflow: hidden;
+}
+
+.progress-value {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    var(--app-accent-gradient-start, #c14eff),
+    var(--app-accent-gradient-end, #7d27ff)
+  );
+}
+
+.card-chevron {
+  color: #9599ae;
+}
+
+.quotes-card .quote-row {
+  padding: 14px;
+  border-radius: 20px;
+  background: #f8f6fd;
+}
+
+.quotes-card .quote-row + .quote-row {
+  margin-top: 12px;
+}
+
+.quote-tag {
+  display: inline-flex;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: var(--app-accent-soft, #efe7ff);
+  color: var(--app-accent, #8c2bff);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quote-row p {
+  margin: 0 0 12px;
+  color: #4b526d;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.ghost-button {
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: var(--app-accent-soft, #ede4ff);
+  color: var(--app-accent, #8c2bff);
+  font-weight: 700;
+}
+
+.empty-state {
+  padding: 16px 0 4px;
+  text-align: center;
+}
+
+.empty-state strong {
+  display: block;
+  color: #1f2640;
+}
+
+.empty-state p {
+  margin: 8px 0 0;
+  color: #8a8ea4;
+}

@@ -1,0 +1,114 @@
+<ion-content [fullscreen]="true" class="page-content">
+  <div class="page-shell library-page">
+    <section class="header-band">
+      <div>
+        <span class="eyebrow">Meus livros</span>
+        <h1>Biblioteca pessoal</h1>
+      </div>
+      <button class="icon-button" type="button" aria-label="Pesquisar">
+        <ion-icon name="search-outline"></ion-icon>
+      </button>
+    </section>
+
+    <section class="search-card">
+      <label class="search-box">
+        <ion-icon name="search-outline"></ion-icon>
+        <input
+          [(ngModel)]="searchTerm"
+          type="text"
+          placeholder="Pesquisar livros"
+          aria-label="Pesquisar livros"
+        />
+      </label>
+      <div class="filter-row">
+        <button
+          *ngFor="let filter of filters"
+          class="filter-chip"
+          [class.active]="activeFilter === filter"
+          type="button"
+          (click)="selectFilter(filter)"
+        >
+          {{ filter }}
+        </button>
+      </div>
+
+      <span class="genre-label">Género literário</span>
+
+      <div class="filter-row">
+        <button
+          *ngFor="let genre of genres"
+          class="filter-chip"
+          [class.active]="activeGenre === genre"
+          type="button"
+          (click)="selectGenre(genre)"
+        >
+          {{ genre }}
+        </button>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <h2>Lista de leitura</h2>
+        <span>{{ filteredBooks.length }} resultados</span>
+      </div>
+
+      <article
+        *ngFor="let book of filteredBooks"
+        class="book-card"
+        [class.pink]="book.accent === 'pink'"
+        [class.green]="book.accent === 'green'"
+        [class.blue]="book.accent === 'blue'"
+        [class.orange]="book.accent === 'orange'"
+        [routerLink]="['/book', book.id]"
+      >
+        <img
+          class="book-cover"
+          [src]="book.coverImage"
+          [alt]="'Capa de ' + book.title"
+        />
+        <div class="book-body">
+          <strong>{{ book.title }}</strong>
+          <span>{{ book.author }}</span>
+          <small *ngIf="isDetailedMode" class="book-extra">
+            {{ book.genre }} · {{ book.pages }} páginas · {{ book.year }}
+          </small>
+          <div class="progress-track">
+            <div class="progress-value" [style.width.%]="book.progress"></div>
+          </div>
+        </div>
+        <ion-icon
+          class="card-chevron"
+          name="chevron-forward-outline"
+        ></ion-icon>
+      </article>
+
+      <div *ngIf="!filteredBooks.length" class="empty-state">
+        <strong>Sem resultados</strong>
+        <p>Ajusta a pesquisa ou escolhe outro filtro.</p>
+      </div>
+    </section>
+
+    <section *ngIf="filteredQuotes.length" class="content-card quotes-card">
+      <div class="section-heading">
+        <h2>Citações guardadas</h2>
+        <span>{{ filteredQuotes.length }} itens</span>
+      </div>
+
+      <article *ngFor="let quote of filteredQuotes" class="quote-row">
+        <div class="quote-tag">
+          <ion-icon name="heart"></ion-icon>
+          {{ quote.book }}
+        </div>
+        <p>{{ quote.text }}</p>
+        <button
+          class="ghost-button"
+          type="button"
+          [routerLink]="['/book', quote.id]"
+        >
+          Ver mais
+        </button>
+      </article>
+    </section>
+  </div>
+</ion-content>

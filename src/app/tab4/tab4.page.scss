@@ -1,0 +1,141 @@
+.page-content {
+  --background: linear-gradient(180deg, #f7f3ff 0%, #eef2fb 100%);
+}
+
+.page-shell {
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 18px 110px;
+}
+
+.eyebrow {
+  display: block;
+  color: #8e86a9;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.title-block h1 {
+  margin: 8px 0 0;
+  color: #1f2640;
+  font-size: 30px;
+  line-height: 1.08;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.summary-card,
+.content-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 26px;
+  box-shadow: 0 16px 44px rgba(59, 48, 92, 0.08);
+}
+
+.summary-card {
+  padding: 18px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 16%, white),
+    white
+  );
+}
+
+.summary-card strong {
+  display: block;
+  color: var(--accent);
+  font-size: 28px;
+}
+
+.summary-card span,
+.section-heading span,
+.genre-header span,
+.goal-banner span {
+  color: #8589a0;
+}
+
+.content-card {
+  margin-top: 16px;
+  padding: 18px;
+}
+
+.section-heading,
+.genre-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-heading {
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #1f2640;
+}
+
+.genre-row + .genre-row {
+  margin-top: 16px;
+}
+
+.progress-track {
+  margin-top: 10px;
+  height: 12px;
+  border-radius: 999px;
+  background: #e6e8f1;
+  overflow: hidden;
+}
+
+.progress-value {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.bars {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  height: 180px;
+}
+
+.bar-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 10px;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: 14px 14px 8px 8px;
+  background: linear-gradient(180deg, #b24fff, #7d27ff);
+  min-height: 28px;
+}
+
+.bar-column span {
+  color: #8589a0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.goal-banner {
+  margin-top: 18px;
+  border-radius: 22px;
+  padding: 16px;
+  background: linear-gradient(180deg, #b44cff, #7a27ff);
+  color: #fff;
+}
+
+.goal-banner strong,
+.goal-banner span {
+  display: block;
+  color: inherit;
+}

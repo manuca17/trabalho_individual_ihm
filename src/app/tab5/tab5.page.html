@@ -1,0 +1,87 @@
+<ion-content [fullscreen]="true" class="page-content">
+  <div class="page-shell settings-page">
+    <section class="title-block">
+      <span class="eyebrow">Configurações</span>
+      <h1>Personaliza a experiência</h1>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <h2>Cor predominante</h2>
+        <span>Tema visual</span>
+      </div>
+
+      <div class="theme-row">
+        <button
+          *ngFor="let theme of themes"
+          class="theme-dot"
+          [class.active]="preferences().themeId === theme.id"
+          [style.background]="theme.swatch"
+          type="button"
+          [attr.aria-label]="'Selecionar cor ' + theme.label"
+          (click)="selectTheme(theme.id)"
+        ></button>
+      </div>
+
+      <label class="toggle-row">
+        <div>
+          <strong>Notificações push</strong>
+          <span>Alertas para metas e citações</span>
+        </div>
+        <ion-toggle
+          [checked]="preferences().notificationsEnabled"
+          (ionChange)="updateNotifications($event.detail.checked)"
+        ></ion-toggle>
+      </label>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <h2>Orientação da leitura</h2>
+        <span>Modo ativo</span>
+      </div>
+
+      <div class="option-grid">
+        <button
+          *ngFor="let option of orientations"
+          class="option-card"
+          [class.active]="preferences().readingMode === option"
+          type="button"
+          (click)="setReadingMode(option)"
+        >
+          {{ option }}
+        </button>
+      </div>
+
+      <div class="quote-card">
+        <strong>Controlo de quotes</strong>
+        <div class="choice-row">
+          <button
+            class="choice-chip"
+            [class.active]="preferences().quotesExpanded"
+            type="button"
+            (click)="setQuotesExpanded(true)"
+          >
+            Expandir
+          </button>
+          <button
+            class="choice-chip"
+            [class.active]="!preferences().quotesExpanded"
+            type="button"
+            (click)="setQuotesExpanded(false)"
+          >
+            Esconder
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-card">
+      <div class="promo-icon">
+        <ion-icon name="bookmark-outline"></ion-icon>
+      </div>
+      <strong>Os Meus Livros</strong>
+      <span>Versão 1.4</span>
+    </section>
+  </div>
+</ion-content>

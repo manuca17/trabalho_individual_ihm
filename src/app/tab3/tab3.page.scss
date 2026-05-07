@@ -1,0 +1,244 @@
+.page-content {
+  --background: linear-gradient(180deg, #f7f3ff 0%, #eef2fb 100%);
+}
+
+.page-shell {
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 18px 110px;
+}
+
+.eyebrow {
+  display: block;
+  color: #8e86a9;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.title-block h1 {
+  margin: 8px 0 0;
+  color: #1f2640;
+  font-size: 30px;
+  line-height: 1.08;
+}
+
+.upload-card,
+.form-card,
+.suggestions-card {
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 28px;
+  padding: 18px;
+  box-shadow: 0 16px 44px rgba(59, 48, 92, 0.08);
+}
+
+.upload-box {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  width: 100%;
+  border: 2px dashed #dac8ff;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #f8f2ff, #f7f7fd);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.upload-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #b44cff, #7a27ff);
+  color: #fff;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.upload-box span,
+.form-card span,
+.suggestion-row span,
+.section-heading span {
+  color: #8a8ea4;
+}
+
+.form-card label {
+  display: block;
+}
+
+.form-card label + label,
+.row-fields,
+.button-row {
+  margin-top: 14px;
+}
+
+.form-card input,
+.form-card textarea {
+  width: 100%;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 16px;
+  padding: 14px;
+  background: #f5f3fa;
+  color: #1f2640;
+  font: inherit;
+}
+
+.form-card textarea {
+  resize: vertical;
+}
+
+.row-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.secondary-button,
+.primary-button {
+  border: 0;
+  border-radius: 16px;
+  padding: 14px;
+  font-weight: 800;
+}
+
+.secondary-button {
+  background: #f0ebfb;
+  color: #736f87;
+}
+
+.primary-button {
+  background: linear-gradient(180deg, #b44cff, #7a27ff);
+  color: #fff;
+}
+
+.primary-button:disabled {
+  opacity: 0.45;
+}
+
+.cover-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.38);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 24px;
+}
+
+.cover-overlay ion-icon {
+  font-size: 28px;
+}
+
+.genre-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.genre-chip {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: #f1eefb;
+  color: #7f7899;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.genre-chip.active {
+  background: var(--app-accent, #8c2bff);
+  color: #fff;
+}
+
+.accent-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.accent-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+.accent-dot.selected {
+  border-color: #1f2640;
+}
+
+.accent-dot.accent-violet {
+  background: linear-gradient(180deg, #b44cff, #7a27ff);
+}
+.accent-dot.accent-pink {
+  background: linear-gradient(180deg, #ff7fca, #d93d8d);
+}
+.accent-dot.accent-green {
+  background: linear-gradient(180deg, #57e4a8, #14b56b);
+}
+.accent-dot.accent-blue {
+  background: linear-gradient(180deg, #63a5ff, #2b6ef0);
+}
+.accent-dot.accent-orange {
+  background: linear-gradient(180deg, #ffc160, #ff7a00);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #1f2640;
+}
+
+.suggestion-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.suggestion-row + .suggestion-row {
+  border-top: 1px solid #efedf7;
+}
+
+.mini-cover {
+  width: 40px;
+  height: 54px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #b44cff, #7a27ff);
+}
+
+.suggestion-row strong {
+  display: block;
+  color: #1f2640;
+}

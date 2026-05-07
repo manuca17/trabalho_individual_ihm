@@ -1,0 +1,94 @@
+<ion-content [fullscreen]="true" class="page-content">
+  <div class="page-shell author-page">
+    <section class="hero-card">
+      <div class="hero-top">
+        <span class="eyebrow">Sobre o autor</span>
+      </div>
+
+      <div class="profile-chip">
+        <button
+          class="avatar-ring"
+          type="button"
+          (click)="changePortrait()"
+          aria-label="Alterar foto de perfil"
+        >
+          <img
+            class="avatar-image"
+            [src]="portrait"
+            [alt]="'Fotografia de ' + author.name"
+          />
+          <span class="avatar-edit-badge">
+            <ion-icon name="camera-outline"></ion-icon>
+          </span>
+        </button>
+        <div>
+          <h1>{{ author.name }}</h1>
+          <p>{{ author.role }}</p>
+        </div>
+      </div>
+
+      <div class="author-details">
+        <span><strong>Nascimento:</strong> {{ author.birthDate }}</span>
+        <span><strong>Naturalidade:</strong> {{ author.hometown }}</span>
+      </div>
+
+      <div class="stats-row">
+        <article *ngFor="let stat of stats" class="stat-pill">
+          <strong>{{ stat.value }}</strong>
+          <span>{{ stat.label }}</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <h2>Biografia</h2>
+        <span>Ler resumo</span>
+      </div>
+      <p>
+        João Silva nasceu em Viana do Castelo e desenvolveu esta app para reunir
+        os livros que mais marcaram o seu percurso. Interessa-se por fantasia,
+        ficção científica e ensaio, valorizando experiências mobile simples,
+        legíveis e visuais.
+      </p>
+    </section>
+
+    <section class="content-card books-card">
+      <div class="section-heading">
+        <h2>Livros publicados</h2>
+        <span>Ver todos</span>
+      </div>
+      <article
+        *ngFor="let book of books"
+        class="book-row"
+        [class.green]="book.accent === 'green'"
+        [class.blue]="book.accent === 'blue'"
+        [routerLink]="['/book', book.id]"
+      >
+        <img
+          class="book-cover"
+          [src]="book.coverImage"
+          [alt]="'Capa de ' + book.title"
+        />
+        <div class="book-meta">
+          <strong>{{ book.title }}</strong>
+          <span>{{ book.genre }}</span>
+        </div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </article>
+    </section>
+
+    <section *ngIf="showQuotes" class="content-card quotes-card">
+      <div class="section-heading">
+        <h2>Citações</h2>
+        <span>Favoritas</span>
+      </div>
+      <article *ngFor="let quote of quotes" class="quote-row">
+        <div class="quote-badge">
+          <ion-icon name="heart"></ion-icon>
+        </div>
+        <p>{{ quote }}</p>
+      </article>
+    </section>
+  </div>
+</ion-content>

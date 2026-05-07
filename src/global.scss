@@ -1,0 +1,195 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+:root {
+  --app-accent: #8d2fff;
+  --app-accent-rgb: 141, 47, 255;
+  --app-accent-gradient-start: #b44cff;
+  --app-accent-gradient-end: #7a27ff;
+  --app-accent-hero: #9735ff;
+  --app-accent-highlight: #c98fff;
+  --app-accent-soft: #efe7ff;
+  --app-accent-soft-alt: #f6f2ff;
+  --app-accent-ring: rgba(141, 47, 255, 0.18);
+}
+
+html,
+body,
+ion-app,
+ion-content {
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+body {
+  background: #f4f3fb;
+  color: #1f2640;
+}
+
+body[data-reading-mode="Detalhado"] .book-card {
+  align-items: start;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* ─── Quote / Citation Section ─────────────────────────────── */
+.quote-card {
+  background: var(--app-accent-soft-alt, #f6f2ff);
+}
+
+.quote-composer {
+  padding: 16px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #e8e0f8;
+  margin-bottom: 16px;
+}
+
+.composer-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--app-accent, #8d2fff);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.composer-header ion-icon {
+  font-size: 18px;
+}
+
+.quote-input-shell {
+  display: block;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #f8f5ff;
+  border: 1px solid #e4daf7;
+  margin-bottom: 12px;
+}
+
+.quote-input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #1f2640;
+  font: inherit;
+  line-height: 1.5;
+  resize: none;
+}
+
+.quote-input:focus {
+  outline: none;
+}
+
+.quote-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(59, 48, 92, 0.07);
+}
+
+.quote-item + .quote-item {
+  margin-top: 12px;
+}
+
+.qi-badge {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    var(--app-accent-gradient-start, #b44cff),
+    var(--app-accent-gradient-end, #7a27ff)
+  );
+  color: #fff;
+  font-size: 18px;
+}
+
+.qi-text {
+  flex: 1;
+  margin: 0;
+  color: #3a3f5c;
+  font-style: italic;
+  line-height: 1.55;
+  font-size: 15px;
+  padding-top: 2px;
+}
+
+.qi-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quote-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 12px;
+  background: #fdeef0;
+  color: #e0365a;
+  font-size: 17px;
+}
+
+/* ─── Photo edit badges ─────────────────────────────────────── */
+.cover-edit-badge,
+.avatar-edit-badge {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.52);
+  color: #fff;
+  font-size: 14px;
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+  <rect width="240" height="320" rx="28" fill="#7a4207"/>
+  <rect x="22" y="22" width="196" height="276" rx="20" fill="#d67a14"/>
+  <path d="M46 228c18-22 34-48 44-94 16 46 30 58 40 94 12-22 28-46 48-70 6 24 18 48 20 70z" fill="#ffe6b5"/>
+  <circle cx="182" cy="92" r="18" fill="#fff3d5"/>
+  <text x="120" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#fffaf0">DUNA</text>
+  <text x="120" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#fff1d9">Frank Herbert</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+  <rect width="240" height="320" rx="28" fill="#733012"/>
+  <rect x="22" y="22" width="196" height="276" rx="20" fill="#bf4f1f"/>
+  <path d="M54 230l38-120 30 84 20-34 18 70z" fill="#ffe7d7"/>
+  <path d="M156 112c14 0 26 12 26 26s-12 26-26 26-26-12-26-26 12-26 26-26zm0 12a14 14 0 100 28 14 14 0 000-28z" fill="#fff2e9"/>
+  <text x="120" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#fff4ec">O CÓDIGO</text>
+  <text x="120" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#fff4ec">DA VINCI</text>
+  <text x="120" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#ffe6d8">Dan Brown</text>
+</svg>

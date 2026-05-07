@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">Retrato ilustrado de João Silva</title>
+  <desc id="desc">Ilustração vetorial de um jovem sobre fundo violeta.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c98fff"/>
+      <stop offset="100%" stop-color="#7a27ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="60" fill="url(#bg)"/>
+  <circle cx="160" cy="120" r="62" fill="#f4c8a8"/>
+  <path d="M98 110c10-42 41-64 72-64 38 0 61 24 66 58-18-14-34-18-49-18-20 0-40 7-61 24-10 8-19 9-28 0z" fill="#2f254a"/>
+  <path d="M88 282c8-52 42-86 82-86 40 0 74 34 82 86" fill="#1f2640"/>
+  <circle cx="136" cy="120" r="8" fill="#2f254a"/>
+  <circle cx="184" cy="120" r="8" fill="#2f254a"/>
+  <path d="M141 156c12 10 27 10 39 0" fill="none" stroke="#b45d56" stroke-linecap="round" stroke-width="6"/>
+  <path d="M130 212c14 12 28 18 30 18 2 0 16-6 30-18 15 14 24 31 27 52H103c3-21 12-38 27-52z" fill="#6ed5c0" opacity=".9"/>
+</svg>

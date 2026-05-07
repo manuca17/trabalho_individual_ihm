@@ -1,0 +1,103 @@
+<ion-content [fullscreen]="true" class="page-content">
+  <div class="page-shell add-page">
+    <section class="title-block">
+      <span class="eyebrow">Adicionar livro</span>
+      <h1>Registar nova leitura</h1>
+    </section>
+
+    <section class="upload-card">
+      <button class="upload-box" type="button" (click)="pickPhoto()">
+        <ng-container *ngIf="!coverDataUrl">
+          <div class="upload-icon">
+            <ion-icon name="image-outline"></ion-icon>
+          </div>
+          <strong>Escolher capa</strong>
+          <span>Toca para abrir a galeria</span>
+        </ng-container>
+
+        <ng-container *ngIf="coverDataUrl">
+          <img class="cover-preview" [src]="coverDataUrl" alt="Capa do livro" />
+          <div class="cover-overlay">
+            <ion-icon name="camera-outline"></ion-icon>
+            <span>Alterar</span>
+          </div>
+        </ng-container>
+      </button>
+    </section>
+
+    <section class="form-card">
+      <label>
+        <span>Título *</span>
+        <input
+          type="text"
+          [(ngModel)]="title"
+          placeholder="ex. O Nome da Rosa"
+        />
+      </label>
+      <div class="row-fields">
+        <label>
+          <span>Páginas</span>
+          <input
+            type="number"
+            [(ngModel)]="pages"
+            placeholder="ex. 320"
+            min="1"
+          />
+        </label>
+        <label>
+          <span>Ano</span>
+          <input type="number" [(ngModel)]="year" placeholder="ex. 1980" />
+        </label>
+      </div>
+      <label>
+        <span>Género</span>
+        <div class="genre-chips">
+          <button
+            *ngFor="let g of genreOptions"
+            class="genre-chip"
+            [class.active]="genre === g"
+            type="button"
+            (click)="genre = g"
+          >
+            {{ g }}
+          </button>
+        </div>
+      </label>
+      <label>
+        <span>Cor de destaque</span>
+        <div class="accent-row">
+          <button
+            *ngFor="let a of accentOptions"
+            class="accent-dot"
+            [class]="'accent-dot accent-' + a"
+            [class.selected]="selectedAccent === a"
+            type="button"
+            (click)="selectedAccent = a"
+            [attr.aria-label]="'Cor ' + a"
+          ></button>
+        </div>
+      </label>
+      <label>
+        <span>Sinopse</span>
+        <textarea
+          rows="4"
+          [(ngModel)]="synopsis"
+          placeholder="Breve descrição do livro..."
+        ></textarea>
+      </label>
+      <div class="button-row">
+        <button class="secondary-button" type="button" (click)="cancel()">
+          Cancelar
+        </button>
+        <button
+          class="primary-button"
+          type="button"
+          (click)="save()"
+          [disabled]="!title.trim()"
+        >
+          Guardar
+        </button>
+      </div>
+    </section>
+  </div>
+</ion-content>
